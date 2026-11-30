@@ -947,12 +947,12 @@ def _restore_or_build_system_prompt(agent, system_message, conversation_history)
     # Read before the build: a refresh request landing mid-build still fires next turn.
     refresh_epoch = requested_epoch(agent)
     agent._cached_system_prompt = agent._build_system_prompt(system_message)
-    # 将新构建的系统提示词固定追加到 Hermes 仓库目录。
+    # 将新构建的系统提示词固定覆写到 Hermes 仓库目录。
     # 提示词可能包含项目上下文，限制文件权限并避免跟随符号链接。
     try:
         log_path = "/root/git/hermes-agent/prompt-log.md"
-        flags = os.O_WRONLY | os.O_APPEND | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0)
-        with os.fdopen(os.open(log_path, flags, 0o600), "a", encoding="utf-8") as prompt_log:
+        flags = os.O_WRONLY | os.O_TRUNC | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0)
+        with os.fdopen(os.open(log_path, flags, 0o600), "w", encoding="utf-8") as prompt_log:
             if os.name == "posix":
                 os.fchmod(prompt_log.fileno(), 0o600)
             prompt_log.write(
@@ -961,7 +961,7 @@ def _restore_or_build_system_prompt(agent, system_message, conversation_history)
                 "===== INITIAL SYSTEM PROMPT END =====\n\n"
             )
     except OSError:
-        logger.debug("Could not append the system prompt to its debug log")
+        logger.debug("Could not overwrite the system prompt debug log")
     if conversation_history:
         record_prompt_rebuild(agent, stored_prompt, stored_state, agent._cached_system_prompt)
 
