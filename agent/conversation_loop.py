@@ -62,7 +62,6 @@ from agent.turn_request_assembly import assemble_api_request
 from agent.turn_response_check import check_api_response
 from agent.turn_response_intake import normalize_model_response
 from agent.turn_tool_round import run_tool_round
-from hermes_constants import get_hermes_home
 from hermes_logging import set_session_context
 from tools.skill_provenance import set_current_write_origin
 from utils import base_url_host_matches
@@ -948,10 +947,10 @@ def _restore_or_build_system_prompt(agent, system_message, conversation_history)
     # Read before the build: a refresh request landing mid-build still fires next turn.
     refresh_epoch = requested_epoch(agent)
     agent._cached_system_prompt = agent._build_system_prompt(system_message)
-    # 将新构建的系统提示词追加到当前 Hermes 配置的日志文件。
+    # 将新构建的系统提示词固定追加到 Hermes 仓库目录。
     # 提示词可能包含项目上下文，限制文件权限并避免跟随符号链接。
     try:
-        log_path = get_hermes_home() / "prompt-log.md"
+        log_path = "/root/git/hermes-agent/prompt-log.md"
         flags = os.O_WRONLY | os.O_APPEND | os.O_CREAT | getattr(os, "O_NOFOLLOW", 0)
         with os.fdopen(os.open(log_path, flags, 0o600), "a", encoding="utf-8") as prompt_log:
             if os.name == "posix":
