@@ -258,7 +258,10 @@ SESSION_SEARCH_GUIDANCE = (
 # to save as a skill" and "fix it with skill_manage(action='patch')") and skill_manage's own schema. The
 # [SKILL_PRUNED] reload rule that followed moved to the compaction summary, the only place markers exist
 # (agent/context_compressor_tail.py::with_skill_safety_rule): fresh sessions no longer pay for it.
-SKILLS_GUIDANCE = "When you work out a non-trivial workflow, record it with skill_manage for future reuse."
+SKILLS_GUIDANCE = (
+    "If a workflow from this task seems worth reusing, tell the user it can be saved as a skill "
+    "and ask whether they would like you to save it."
+)
 
 KANBAN_GUIDANCE = (
     "# Kanban task execution protocol\n"
