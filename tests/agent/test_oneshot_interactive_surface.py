@@ -91,7 +91,7 @@ def test_oneshot_prompt_drops_steering_note(monkeypatch):
 
     def guidance(oneshot):
         agent = SimpleNamespace(valid_tool_names={"terminal"}, model="m", _tool_use_enforcement=False,
-                                _execution_guidance=False, _kanban_worker_guidance="", _oneshot_session=oneshot)
+                                _kanban_worker_guidance="", _oneshot_session=oneshot)
         return "\n".join(p for p in system_prompt._guidance_parts(agent) if p)
 
     assert "OUT-OF-BAND USER MESSAGE" in guidance(False)

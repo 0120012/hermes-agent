@@ -107,7 +107,6 @@ class TestWorkspaceSnapshotPinnedAcrossCompaction(unittest.TestCase):
                 _task_completion_guidance=False,
                 _parallel_tool_call_guidance=False,
                 _tool_use_enforcement=False,
-                _execution_guidance=False,
                 _environment_probe=False,
                 _bot_mode_protocol=False,
                 _kanban_worker_guidance="",
@@ -162,7 +161,6 @@ class TestWorkspaceSnapshotPinnedAcrossCompaction(unittest.TestCase):
                 _task_completion_guidance=False,
                 _parallel_tool_call_guidance=False,
                 _tool_use_enforcement=False,
-                _execution_guidance=False,
                 _environment_probe=False,
                 _bot_mode_protocol=False,
                 _kanban_worker_guidance="",
@@ -199,7 +197,7 @@ class TestWorkspaceSnapshotPinnedAcrossCompaction(unittest.TestCase):
             agent = _agent(
                 load_soul_identity=False, skip_context_files=True, valid_tool_names={"terminal"},
                 platform="cli", model="gpt-4o", _task_completion_guidance=False,
-                _parallel_tool_call_guidance=False, _tool_use_enforcement=False, _execution_guidance=False,
+                _parallel_tool_call_guidance=False, _tool_use_enforcement=False,
                 _environment_probe=False, _bot_mode_protocol=False, _kanban_worker_guidance="",
                 pass_session_id=False, session_id="s1", _emit_status=lambda *a, **k: None,
                 _frozen_workspace_snapshot=None, context_compressor=None, _session_db=None,
@@ -221,7 +219,7 @@ class TestWorkspaceSnapshotPinnedAcrossCompaction(unittest.TestCase):
         return _agent(
             load_soul_identity=False, skip_context_files=True, valid_tool_names={"terminal"},
             platform="cli", model="gpt-4o", _task_completion_guidance=False,
-            _parallel_tool_call_guidance=False, _tool_use_enforcement=False, _execution_guidance=False,
+                _parallel_tool_call_guidance=False, _tool_use_enforcement=False,
             _environment_probe=False, _bot_mode_protocol=False, _kanban_worker_guidance="",
             pass_session_id=False, session_id="s1", _emit_status=lambda *a, **k: None, **over,
         )
